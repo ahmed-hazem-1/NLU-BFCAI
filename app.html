@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="مِرصد — كاشف الذكاء الاصطناعي وإعادة الصياغة الانتقائية للنصوص العربية">
+  <title>مِرصد — مساحة الفحص وإعادة الصياغة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M16 6l2.4 7.1L25 16l-6.6 2.9L16 26l-2.4-7.1L7 16l6.6-2.9L16 6z' fill='%23F6A654'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="app-page">
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-sparkle" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M11 2.5l1.65 4.85L17.5 9l-4.85 1.65L11 15.5l-1.65-4.85L4.5 9l4.85-1.65L11 2.5zM19.2 13.8l.85 2.45 2.45.85-2.45.85-.85 2.45-.85-2.45-2.45-.85 2.45-.85.85-2.45zM5.2 15.6l.6 1.75 1.75.6-1.75.6-.6 1.75-.6-1.75-1.75-.6 1.75-.6.6-1.75z"/>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </g>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="12" height="12" rx="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </g>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+      </g>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </g>
+    </symbol>
+    <symbol id="icon-chevron-up" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </g>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </g>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </g>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="21 3 21 9 15 9"/>
+        <path d="M21 9a9 9 0 0 0-15.3-2.6L3 9"/>
+        <polyline points="3 21 3 15 9 15"/>
+        <path d="M3 15a9 9 0 0 0 15.3 2.6L21 15"/>
+      </g>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.2"/>
+        <line x1="12" y1="11" x2="12" y2="16.5"/>
+        <line x1="12" y1="7.6" x2="12.01" y2="7.6"/>
+      </g>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1.5 12S5.5 4.8 12 4.8 22.5 12 22.5 12 18.5 19.2 12 19.2 1.5 12 1.5 12z"/>
+        <circle cx="12" cy="12" r="3.2"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#workspace">تخطَّ إلى مساحة العمل</a>
+
+  <div class="app-frame">
+    <div class="app-shell">
+      <h1 class="sr-only">مِرصد — كاشف الذكاء الاصطناعي وإعادة الصياغة الانتقائية</h1>
+
+      <!-- الشريط العلوي -->
+      <header class="topbar">
+        <a class="brand brand--link" href="./index.html" title="العودة إلى الصفحة الرئيسية" aria-label="مِرصد NLU-BFCAI — العودة إلى الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon icon--brand" focusable="false"><use href="#icon-sparkle"></use></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">مِرصد</span>
+            <span class="brand-sub" dir="ltr">NLU-BFCAI</span>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <button id="benchmarksBtn" class="btn btn--secondary" type="button" aria-label="نتائج التقييم" aria-haspopup="dialog" aria-controls="benchmarksDialog">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg>
+            <span class="btn-label-text">نتائج التقييم</span>
+          </button>
+          <button id="apiStatusBtn" class="api-status" type="button" data-state="demo" aria-haspopup="dialog" aria-controls="settingsDialog">
+            <span class="sr-only">حالة الاتصال:</span>
+            <span class="api-status-dot" aria-hidden="true"></span>
+            <span id="apiStatusText">وضع تجريبي</span>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="إعدادات الاتصال" aria-haspopup="dialog" aria-controls="settingsDialog">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-settings"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- شريط القياس -->
+      <div class="telemetry">
+        <div class="score-cluster">
+          <div id="scoreRing" class="score-ring" data-band="idle" role="img" aria-label="مؤشر نسبة نص الذكاء الاصطناعي">
+            <svg class="score-ring-svg" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+              <circle class="score-ring-track" cx="18" cy="18" r="15.9155"></circle>
+              <circle id="scoreRingProgress" class="score-ring-progress" cx="18" cy="18" r="15.9155" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+            </svg>
+            <span id="scoreRingValue" class="score-ring-value" dir="ltr" aria-hidden="true">—</span>
+          </div>
+          <div class="score-text">
+            <span id="scoreValue" class="metric-value" dir="ltr">—</span>
+            <span id="scorePhase" class="score-phase">بانتظار النص</span>
+          </div>
+        </div>
+
+        <p class="count-text">
+          <span id="aiChunkCount" class="count-num" dir="ltr">0</span>
+          <span>أجزاء AI من أصل</span>
+          <span id="totalChunkCount" class="count-num" dir="ltr">0</span>
+        </p>
+
+        <div id="filterGroup" class="filter-group" role="group" aria-label="تصفية الأجزاء">
+          <button id="filterAll" class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">
+            <span>الكل</span>
+            <span id="filterCountAll" class="filter-count" dir="ltr">0</span>
+          </button>
+          <button id="filterAi" class="filter-pill" type="button" data-filter="ai" aria-pressed="false">
+            <span class="dot dot--ai" aria-hidden="true"></span>
+            <span>ذكاء اصطناعي</span>
+            <span id="filterCountAi" class="filter-count" dir="ltr">0</span>
+          </button>
+          <button id="filterHuman" class="filter-pill" type="button" data-filter="human" aria-pressed="false">
+            <span class="dot dot--human" aria-hidden="true"></span>
+            <span>بشري</span>
+            <span id="filterCountHuman" class="filter-count" dir="ltr">0</span>
+          </button>
+        </div>
+
+        <button id="humanizeBtn" class="btn btn--primary" type="button" disabled>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
+          <span id="humanizeBtnLabel">إعادة صياغة الأجزاء المحددة</span>
+        </button>
+      </div>
+
+      <!-- تنبيه الخطأ -->
+      <div id="errorBanner" class="error-banner" role="alert" hidden>
+        <svg class="icon error-banner-icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
+        <p id="errorBannerText" class="error-banner-text"></p>
+        <div class="error-actions">
+          <button id="errorRetryBtn" class="btn btn--secondary btn--sm" type="button">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-refresh"></use></svg>
+            إعادة المحاولة
+          </button>
+          <button id="errorSettingsBtn" class="btn btn--secondary btn--sm" type="button">إعدادات الاتصال</button>
+          <button id="errorDismissBtn" class="icon-btn icon-btn--sm" type="button" aria-label="إغلاق التنبيه">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- مساحة العمل -->
+      <main id="workspace" class="workspace">
+        <!-- لوحة النص الأصلي -->
+        <section class="pane pane--input" aria-labelledby="inputPaneTitle">
+          <header class="pane-header">
+            <div class="pane-heading">
+              <p class="pane-microlabel">النص الأصلي · فحص الذكاء الاصطناعي</p>
+              <h2 id="inputPaneTitle" class="pane-title">النص المفحوص</h2>
+            </div>
+            <div class="pane-controls">
+              <button id="editToggleBtn" class="btn btn--secondary btn--sm" type="button" hidden>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-edit"></use></svg>
+                تعديل النص
+              </button>
+              <button id="showAnnotatedBtn" class="btn btn--secondary btn--sm" type="button" hidden>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-eye"></use></svg>
+                عرض التظليل
+              </button>
+              <div id="matchStepper" class="match-stepper" role="group" aria-label="التنقل بين الأجزاء المطابقة" hidden>
+                <button id="prevChunkBtn" class="icon-btn icon-btn--sm" type="button" aria-label="الجزء السابق">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-up"></use></svg>
+                </button>
+                <span id="matchPosition" class="match-position" dir="ltr">0 / 0</span>
+                <button id="nextChunkBtn" class="icon-btn icon-btn--sm" type="button" aria-label="الجزء التالي">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div id="inputPaneBody" class="pane-body">
+            <div id="editView" class="edit-view">
+              <label class="sr-only" for="textInput">النص الأصلي</label>
+              <textarea id="textInput" dir="rtl" lang="ar" placeholder="الصق نصاً عربياً هنا (حتى 20,000 حرف)…" maxlength="20000" spellcheck="false" rows="12"></textarea>
+              <div class="editor-meta">
+                <p class="counter">
+                  <span><span id="wordCount" class="tabular" dir="ltr">0</span> كلمة</span>
+                  <span class="counter-sep" aria-hidden="true">·</span>
+                  <span><span id="charCount" class="tabular" dir="ltr">0</span> حرف</span>
+                </p>
+                <div class="editor-actions">
+                  <button id="sampleBtn" class="btn btn--secondary btn--sm" type="button">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
+                    لصق نص تجريبي
+                  </button>
+                  <button id="clearBtn" class="btn btn--ghost btn--sm" type="button">مسح</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="annotatedView" class="annotated-view reading-prose" dir="rtl" lang="ar" hidden aria-label="النص المفحوص مع التظليل"></div>
+
+            <div id="detectLoading" class="pane-state pane-state--loading" role="status" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <p>جارٍ فحص النص…</p>
+            </div>
+
+            <div id="inputEmptyState" class="pane-state pane-state--empty">
+              <span class="pane-state-icon" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#icon-edit"></use></svg>
+              </span>
+              <h3>ابدأ بفحص نصك</h3>
+              <p>الصق نصاً عربياً في مساحة النص أعلاه، أو استخدم «لصق نص تجريبي»، ثم توقّف عن الكتابة — يبدأ الفحص تلقائياً بعد <span dir="ltr">0.6s</span> من آخر تعديل.</p>
+            </div>
+          </div>
+
+          <footer class="pane-footer">
+            <p id="inputStatusLine">يبدأ الفحص تلقائياً بعد التوقف عن الكتابة</p>
+            <p id="lastScanAt" class="pane-footer-meta">آخر فحص: —</p>
+          </footer>
+        </section>
+
+        <!-- لوحة النص النهائي -->
+        <section class="pane pane--output" aria-labelledby="outputPaneTitle">
+          <header class="pane-header">
+            <div class="pane-heading">
+              <p class="pane-microlabel">النسخة المعاد صياغتها · تحقق</p>
+              <h2 id="outputPaneTitle" class="pane-title">النص النهائي</h2>
+            </div>
+            <div class="pane-controls">
+              <span id="verifiedBadge" class="verified-badge" hidden>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg>
+                تم التحقق
+              </span>
+              <div id="deltaHeader" class="delta-header" hidden aria-label="مقارنة النسبة قبل إعادة الصياغة وبعدها">
+                <span class="delta-item">
+                  <span class="delta-label">قبل</span>
+                  <span id="deltaBefore" class="delta-value" dir="ltr">—</span>
+                </span>
+                <span class="delta-item">
+                  <span class="delta-label">بعد</span>
+                  <span id="deltaAfter" class="delta-value" dir="ltr">—</span>
+                </span>
+                <span id="deltaDrop" class="delta-drop tabular" dir="ltr">−0</span>
+              </div>
+            </div>
+          </header>
+
+          <div id="outputPaneBody" class="pane-body">
+            <div id="outputEmpty" class="pane-state pane-state--empty">
+              <svg class="empty-illustration" viewBox="0 0 96 72" aria-hidden="true" focusable="false">
+                <rect x="14" y="8" width="52" height="56" rx="6" fill="none" stroke="#D1D5DB" stroke-width="2.5"/>
+                <path d="M26 24h28M26 34h28M26 44h17" fill="none" stroke="#D1D5DB" stroke-width="3" stroke-linecap="round"/>
+                <path d="M66 36l2.2 5.3L73.5 43l-5.3 2.2L66 50.5l-2.2-5.3L58.5 43l5.3-1.7L66 36z" fill="#F6A654"/>
+                <circle cx="72" cy="60" r="10" fill="#0E7C94"/>
+                <path d="M68.5 60.2l2.4 2.4 4.6-4.9" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3>لا توجد نسخة بعد</h3>
+              <p>ستظهر النسخة المعاد صياغتها هنا بعد الضغط على زر الصياغة.</p>
+              <ul class="legend-list">
+                <li><span class="dot dot--ai" aria-hidden="true"></span>ذكاء اصطناعي (AI)</li>
+                <li><span class="dot dot--para" aria-hidden="true"></span>أعيدت صياغته</li>
+                <li><span class="dot dot--human" aria-hidden="true"></span>بشري</li>
+              </ul>
+            </div>
+
+            <div id="outputLoading" class="output-skeleton" aria-hidden="true" hidden>
+              <span class="skeleton-line"></span>
+              <span class="skeleton-line"></span>
+              <span class="skeleton-line"></span>
+              <span class="skeleton-line"></span>
+            </div>
+
+            <div id="outputError" class="pane-state pane-state--error" role="alert" hidden>
+              <span class="pane-state-icon pane-state-icon--error" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#icon-info"></use></svg>
+              </span>
+              <h3>تعذّرت إعادة الصياغة</h3>
+              <p id="outputErrorText"></p>
+              <button id="outputRetryBtn" class="btn btn--secondary btn--sm" type="button">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-refresh"></use></svg>
+                إعادة المحاولة
+              </button>
+            </div>
+
+            <div id="outputView" class="annotated-view reading-prose" dir="rtl" lang="ar" hidden aria-label="النص النهائي بعد إعادة الصياغة"></div>
+          </div>
+
+          <footer class="pane-footer">
+            <p id="outputStatusLine">لم تُنشأ نسخة بعد</p>
+            <button id="copyBtn" class="btn btn--secondary" type="button" disabled>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-copy"></use></svg>
+              نسخ النص النهائي
+            </button>
+          </footer>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="model-chips" aria-label="النماذج المستخدمة">
+          <span class="model-chip" dir="ltr">AraBERTv02</span>
+          <span class="model-chip" dir="ltr">AraT5-base</span>
+        </div>
+        <span class="footer-threshold">عتبة التصنيف: <span class="tabular" dir="ltr">60%</span></span>
+        <p class="app-footer-note">واجهة تجريبية — النتائج تعتمد على الخادم</p>
+      </footer>
+
+      <!-- شريط الإجراء على الجوال -->
+      <div id="mobileActionBar" class="mobile-actionbar">
+        <div class="mobile-score">
+          <span id="mobileScore" class="metric-value" dir="ltr">—</span>
+          <span id="mobileScorePhase" class="mobile-score-phase">بانتظار النص</span>
+        </div>
+        <button id="mobileHumanizeBtn" class="btn btn--primary mobile-humanize-btn" type="button" disabled>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
+          <span id="mobileHumanizeBtnLabel">إعادة صياغة الأجزاء المحددة</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="chunkTooltip" class="chunk-tooltip" role="tooltip" hidden></div>
+  <div id="activeChunkBadge" class="active-chunk-badge" hidden>محدد</div>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+  <!-- درج الإعدادات -->
+  <dialog id="settingsDialog" class="settings-drawer" aria-labelledby="settingsTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="settingsTitle" class="dialog-title">إعدادات الاتصال</h2>
+        <p class="dialog-sub">خادم FastAPI والوضع التجريبي المحلي</p>
+      </div>
+      <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="إغلاق">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="field">
+        <label for="apiUrlInput" class="field-label">رابط خادم FastAPI</label>
+        <input id="apiUrlInput" class="text-input" type="url" dir="ltr" lang="en" placeholder="https://your-space.hf.space" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="apiUrlHint apiUrlError">
+        <p id="apiUrlHint" class="field-hint">اترك الحقل فارغاً لفرض الوضع التجريبي تلقائياً حتى مع إيقاف مفتاح التجربة.</p>
+        <p id="apiUrlError" class="field-error" hidden></p>
+      </div>
+
+      <div class="switch-row">
+        <div class="switch-text">
+          <label for="mockToggle" class="field-label">الوضع التجريبي</label>
+          <p class="field-hint">معالجة محلية واقعية للعرض دون إرسال النص إلى أي خادم.</p>
+        </div>
+        <span class="switch-control">
+          <input id="mockToggle" class="switch-input" type="checkbox">
+          <span id="mockStateLabel" class="switch-state">مفعّل</span>
+        </span>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label for="thresholdInput" class="field-label">عتبة تصنيف الأجزاء</label>
+          <output id="thresholdValue" class="threshold-value tabular" dir="ltr" for="thresholdInput">60%</output>
+        </div>
+        <input id="thresholdInput" class="range-input" type="range" min="30" max="90" step="1" value="60" aria-describedby="thresholdHint">
+        <div class="range-scale" aria-hidden="true">
+          <span dir="ltr">30%</span>
+          <span dir="ltr">90%</span>
+        </div>
+        <p id="thresholdHint" class="field-hint">تُصنّف الأجزاء التي تبلغ نسبتها العتبة أو أعلى كأجزاء ذكاء اصطناعي.</p>
+      </div>
+
+      <div class="connection-test">
+        <button id="testConnectionBtn" class="btn btn--secondary" type="button">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-refresh"></use></svg>
+          اختبار الاتصال
+        </button>
+        <p id="connectionResult" class="connection-result" role="status" aria-live="polite">لم يُختبر الاتصال بعد</p>
+      </div>
+
+      <div class="mode-explainer">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
+        <p>يعمل <strong>الوضع التجريبي</strong> بالكامل دون اتصال بالخادم، وهو مناسب لتجربة الواجهة وعرض التظليل. ترك رابط الخادم فارغاً يفرض هذا الوضع تلقائياً، ولن تُحفظ أي قيمة غير صحيحة للرابط.</p>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button id="resetSettingsBtn" class="btn btn--ghost" type="button">استعادة الافتراضي</button>
+      <button id="settingsDoneBtn" class="btn btn--primary drawer-done-btn" type="button">تم</button>
+    </div>
+  </dialog>
+
+  <!-- نافذة نتائج التقييم -->
+  <dialog id="benchmarksDialog" class="benchmarks-modal" aria-labelledby="benchmarksTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="benchmarksTitle" class="dialog-title">نتائج التقييم</h2>
+        <p class="dialog-sub">أداء نماذج الكشف وإعادة الصياغة على مجموعة الاختبار</p>
+      </div>
+      <button id="closeBenchmarksBtn" class="icon-btn" type="button" aria-label="إغلاق">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+    <div id="benchmarksBody" class="benchmarks-body">
+      <div class="benchmarks-loading" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>جارٍ تحميل نتائج التقييم…</p>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript-note">مِرصد يحتاج إلى تفعيل جافاسكربت لفحص النصوص وإعادة صياغتها. فعّل جافاسكربت ثم أعد تحميل الصفحة.</p>
+  </noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

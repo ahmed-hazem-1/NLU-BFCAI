@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="مِرصد — كاشف الذكاء الاصطناعي وإعادة الصياغة الانتقائية للنصوص العربية. افحص نصك، علّم الأجزاء المولّدة، وأعد صياغة ما يلزم فقط.">
+  <title>مِرصد — كاشف الذكاء الاصطناعي وإعادة الصياغة الانتقائية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M16 6l2.4 7.1L25 16l-6.6 2.9L16 26l-2.4-7.1L7 16l6.6-2.9L16 6z' fill='%23F6A654'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-sparkle" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M11 2.5l1.65 4.85L17.5 9l-4.85 1.65L11 15.5l-1.65-4.85L4.5 9l4.85-1.65L11 2.5zM19.2 13.8l.85 2.45 2.45.85-2.45.85-.85 2.45-.85-2.45-2.45-.85 2.45-.85.85-2.45zM5.2 15.6l.6 1.75 1.75.6-1.75.6-.6 1.75-.6-1.75-1.75-.6 1.75-.6.6-1.75z"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </g>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1.5 12S5.5 4.8 12 4.8 22.5 12 22.5 12 18.5 19.2 12 19.2 1.5 12 1.5 12z"/>
+        <circle cx="12" cy="12" r="3.2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+  <noscript>
+    <p class="noscript-note">هذه الصفحة تعمل دون JavaScript، لكن مساحة العمل تحتاج تفعيله لإجراء الفحص وإعادة الصياغة.</p>
+  </noscript>
+
+  <div class="landing">
+    <header class="landing-nav">
+      <div class="landing-wrap landing-nav__inner">
+        <a class="brand brand--link" href="./index.html" aria-label="مِرصد NLU-BFCAI — الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon icon--brand" focusable="false"><use href="#icon-sparkle"></use></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">مِرصد</span>
+            <span class="brand-sub" dir="ltr">NLU-BFCAI</span>
+          </span>
+        </a>
+        <nav class="landing-nav__links" aria-label="التنقل الرئيسي">
+          <a href="#how">كيف يعمل</a>
+          <a href="#features">المزايا</a>
+          <a href="#benchmarks">التقييم</a>
+        </nav>
+        <a class="btn btn--secondary landing-nav__cta" href="./app.html">
+          افتح الأداة
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"></use></svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="landing-wrap hero" aria-labelledby="heroTitle">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> عربي أولاً · بدون تسجيل</p>
+          <h1 id="heroTitle">اعرف كم في نصك من الذكاء الاصطناعي، وأعد صياغة ما يلزم فقط.</h1>
+          <p class="hero__lead">
+            مِرصد يفحص النص العربي تلقائياً، يعلّم الأجزاء المرجّح أنها مولّدة، ثم يعيد صياغة تلك الأجزاء وحدها
+            ويعرض لك النتيجة قبل وبعد — دون أن يمسّ ما كتبته أنت.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="./app.html">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
+              جرّب مِرصد الآن
+            </a>
+            <a class="btn btn--secondary btn--lg" href="#how">شاهد كيف يعمل</a>
+          </div>
+          <ul class="hero__meta" aria-label="مميزات سريعة">
+            <li><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> لا نخزّن نصوصك</li>
+            <li><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> وضع تجريبي يعمل دون اتصال</li>
+            <li><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> واجهة RTL بالكامل</li>
+          </ul>
+        </div>
+
+        <figure class="preview" role="img" aria-label="لقطة توضيحية من مساحة العمل: نتيجة فحص 60.6% تنخفض إلى 19.5% بعد إعادة صياغة جزأين فقط">
+          <div class="preview__bar" aria-hidden="true">
+            <span class="preview__brand">
+              <span class="preview__mark"><svg class="icon" focusable="false"><use href="#icon-sparkle"></use></svg></span>
+              مِرصد
+            </span>
+            <span class="preview__mode"><span class="preview__dot"></span> وضع تجريبي</span>
+            <span class="preview__score"><span class="preview__ring"></span> <bdi dir="ltr">60.6%</bdi></span>
+          </div>
+          <div class="preview__body" aria-hidden="true">
+            <div class="preview__pane">
+              <span class="preview__label">النص المفحوص</span>
+              <p>
+                <mark class="mark-ai">تُعد تقنيات الذكاء الاصطناعي من أبرز الركائز التي تعتمد عليها المؤسسات الحديثة في تحسين كفاءة العمل.</mark>
+              </p>
+              <p>
+                وفي ظل التحول الرقمي المتسارع،
+                <mark class="mark-ai">أصبحت الحاجة إلى حلول ذكية أكثر إلحاحاً في القطاعات التي تعتمد على تحليل كميات كبيرة من البيانات.</mark>
+              </p>
+              <p>بس بصراحة، الموضوع لسّه محتاج تظبيط قبل ما نسلّمه للعميل.</p>
+            </div>
+            <div class="preview__pane preview__pane--out">
+              <span class="preview__label">النص النهائي</span>
+              <p class="preview__delta">
+                <span class="preview__verified"><svg class="icon icon--check" focusable="false"><use href="#icon-check"></use></svg> تم التحقق</span>
+                <span class="preview__delta-nums">قبل <bdi dir="ltr">60.6%</bdi> · بعد <bdi dir="ltr">19.5%</bdi></span>
+              </p>
+              <p>
+                <mark class="mark-rewritten">الذكاء الاصطناعي صار اليوم ركيزة مهمة عند كثير من المؤسسات، لأنه يساعدها تشتغل بكفاءة أعلى وتنجز أسرع.</mark>
+              </p>
+              <p>
+                <mark class="mark-rewritten">مع التسارع الرقمي، بقيت الحاجة إلى حلول ذكية أوضح من أي وقت مضى، خاصة في القطاعات التي تعتمد على تحليل بيانات ضخمة.</mark>
+              </p>
+              <p>بس بصراحة، الموضوع لسّه محتاج تظبيط قبل ما نسلّمه للعميل.</p>
+            </div>
+          </div>
+          <figcaption class="preview__caption">لقطة توضيحية من مساحة العمل — الأجزاء المعلّمة فقط هي التي تُعاد صياغتها.</figcaption>
+        </figure>
+      </section>
+
+      <section id="how" class="landing-section" aria-labelledby="howTitle">
+        <div class="landing-wrap">
+          <header class="section-head">
+            <p class="eyebrow">ثلاث خطوات</p>
+            <h2 id="howTitle">من نص مشكوك فيه إلى نسخة موثّقة</h2>
+            <p>كل شيء يبدأ تلقائياً بمجرد اللصق أو التوقف عن الكتابة — لا أزرار فحص يدوية.</p>
+          </header>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3>ألصق النص</h3>
+              <p>يفحص مِرصد النص بعد 600 مللي ثانية من التوقف، ويقسمه إلى أجزاء قابلة للمراجعة.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3>راجع التلعيم</h3>
+              <p>كل جزء يظهر بنسبته؛ مرّر أو اضغط للمزامنة بين النص الأصلي والنتيجة.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3>أعد الصياغة وتحقق</h3>
+              <p>تُعاد صياغة الأجزاء المعلّمة فقط، ثم ترى نسبة الذكاء الاصطناعي قبل وبعد.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="features" class="landing-section landing-section--subtle" aria-labelledby="featuresTitle">
+        <div class="landing-wrap">
+          <header class="section-head">
+            <p class="eyebrow">مبني للعربية</p>
+            <h2 id="featuresTitle">أقل تدخّل، وضوح أكثر</h2>
+          </header>
+          <div class="features">
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-eye"></use></svg></span>
+              <h3>كشف عربي RTL</h3>
+              <p>تخطيط من اليمين لليسار، خط Cairo، وأرقام معزولة باتجاه LTR حتى تبقى النسب واضحة.</p>
+            </article>
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-sparkle"></use></svg></span>
+              <h3>إعادة صياغة انتقائية</h3>
+              <p>الأجزاء البشرية تبقى كما هي. فقط ما يُرجّح أنه مولّد يدخل مسار إعادة الصياغة.</p>
+            </article>
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-chart"></use></svg></span>
+              <h3>تحقق قبل وبعد</h3>
+              <p>فرق واضح بالنقاط لكل نص، مع إعادة فحص تلقائية بعد الصياغة بدل الاعتماد على الادعاء.</p>
+            </article>
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-check"></use></svg></span>
+              <h3>جاهز دون خادم</h3>
+              <p>وضع تجريبي كامل بنتائج عربية واقعية، للعرض والتجربة قبل توصيل خادم FastAPI.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="benchmarks" class="landing-section" aria-labelledby="benchTitle">
+        <div class="landing-wrap">
+          <div class="bench-note">
+            <div>
+              <p class="eyebrow">شفافية الأرقام</p>
+              <h2 id="benchTitle">بيانات التقييم المعروضة توضيحية</h2>
+              <p>
+                لوحة «نتائج التقييم» داخل الأداة تعرض قيماً موسومة بوضوح كـ placeholder.
+                لا نقدّمها كنتائج نموذج حقيقية، ويمكن استبدالها بملف <code dir="ltr">benchmarks.json</code> بعد القياس الفعلي.
+              </p>
+            </div>
+            <a class="btn btn--secondary" href="./app.html">
+              افتح لوحة التقييم
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"></use></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section landing-section--cta" aria-labelledby="ctaTitle">
+        <div class="landing-wrap cta-band">
+          <div>
+            <h2 id="ctaTitle">جاهز تجرّب على نصك؟</h2>
+            <p>الصق فقرة واحدة، وشوف الفرق قبل ما تقرر.</p>
+          </div>
+          <a class="btn btn--primary btn--lg" href="./app.html">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
+            افتح مساحة العمل
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="landing-wrap landing-footer__inner">
+        <span class="landing-footer__brand">مِرصد <span class="landing-footer__sub" dir="ltr">NLU-BFCAI</span></span>
+        <p>واجهة تجريبية — النتائج المعروضة توضيحية وليست تقييماً رسمياً.</p>
+        <a href="./app.html">مساحة العمل</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
