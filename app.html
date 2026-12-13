@@ -8,7 +8,7 @@
   <title>مِرصد — مساحة الفحص وإعادة الصياغة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M16 6l2.4 7.1L25 16l-6.6 2.9L16 26l-2.4-7.1L7 16l6.6-2.9L16 6z' fill='%23F6A654'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -92,6 +92,7 @@
 
       <!-- الشريط العلوي -->
       <header class="topbar">
+        <div class="topbar-start">
         <a class="brand brand--link" href="./index.html" title="العودة إلى الصفحة الرئيسية" aria-label="مِرصد NLU-BFCAI — العودة إلى الصفحة الرئيسية">
           <span class="brand-mark" aria-hidden="true">
             <svg class="icon icon--brand" focusable="false"><use href="#icon-sparkle"></use></svg>
@@ -101,11 +102,13 @@
             <span class="brand-sub" dir="ltr">NLU-BFCAI</span>
           </span>
         </a>
+        <nav class="crumbs" aria-label="مسار الصفحة">
+          <a href="./index.html">الرئيسية</a>
+          <svg class="icon crumbs__sep" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg>
+          <span class="crumbs__current" aria-current="page">مساحة الفحص وإعادة الصياغة</span>
+        </nav>
+        </div>
         <div class="topbar-actions">
-          <button id="benchmarksBtn" class="btn btn--secondary" type="button" aria-label="نتائج التقييم" aria-haspopup="dialog" aria-controls="benchmarksDialog">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg>
-            <span class="btn-label-text">نتائج التقييم</span>
-          </button>
           <button id="apiStatusBtn" class="api-status" type="button" data-state="demo" aria-haspopup="dialog" aria-controls="settingsDialog">
             <span class="sr-only">حالة الاتصال:</span>
             <span class="api-status-dot" aria-hidden="true"></span>
@@ -113,6 +116,14 @@
           </button>
           <button id="settingsBtn" class="icon-btn" type="button" aria-label="إعدادات الاتصال" aria-haspopup="dialog" aria-controls="settingsDialog">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-settings"></use></svg>
+          </button>
+          <button id="benchmarksBtn" class="btn btn--secondary" type="button" aria-label="نتائج التقييم" aria-haspopup="dialog" aria-controls="benchmarksDialog">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg>
+            <span class="btn-label-text">نتائج التقييم</span>
+          </button>
+          <button id="humanizeBtn" class="btn btn--primary" type="button" disabled>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
+            <span id="humanizeBtnLabel">إعادة صياغة الأجزاء المحددة</span>
           </button>
         </div>
       </header>
@@ -155,11 +166,6 @@
             <span id="filterCountHuman" class="filter-count" dir="ltr">0</span>
           </button>
         </div>
-
-        <button id="humanizeBtn" class="btn btn--primary" type="button" disabled>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
-          <span id="humanizeBtnLabel">إعادة صياغة الأجزاء المحددة</span>
-        </button>
       </div>
 
       <!-- تنبيه الخطأ -->

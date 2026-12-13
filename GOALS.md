@@ -6,7 +6,7 @@ Ship an editorial, Arabic-first **AI Text Detector & Selective Humanizer** as a 
 ## Success criteria
 - Landing page (`index.html` + `landing.css`) and the tool (`app.html`) sharing one design system; CTA opens the tool as a separate page.
 - App runtime stays dependency-free: `styles.css`, `config.js`, `api.js`, `app.js`, `benchmarks.json`.
-- 600 ms auto-detection on input/paste; full-bleed RTL layout with no decorative backdrop; exact design tokens from `Design.md`.
+- 600 ms auto-detection on input/paste; RTL layout following the Dribbble plagiarism-checker reference (mint backdrop, white cards, centered score bar, two-pane comparison).
 - End-to-end mock flow works offline: detect → annotate → selective humanize → re-verify → copy.
 - Real API contract supported; settings persist in `localStorage`; informative Arabic error recovery.
 - Benchmarks drawer loads local JSON; placeholder data clearly labeled.
@@ -19,7 +19,7 @@ Ship an editorial, Arabic-first **AI Text Detector & Selective Humanizer** as a 
 - External UI frameworks, CSS libraries, build tooling, or runtime dependencies.
 
 ## Constraints
-- Pure HTML5, CSS3, ES modules; Google Fonts only (Cairo + Inter).
+- Pure HTML5, CSS3, ES modules; Google Fonts only (Inter + IBM Plex Sans Arabic).
 - RTL Arabic primary; input pane on the right, output on the left.
 - GitHub Pages subpath-safe relative URLs; HTTPS API only.
 - No fabricated benchmark claims: placeholders must be visibly marked.
@@ -39,3 +39,4 @@ Delivered. Landing + tool are live locally; next step is deployment to GitHub Pa
 - 2026-12-11 — Final gate: E2E 133/133, Lighthouse 100/100/100 on both pages, zero console errors, no overflow at 390. Handoff complete.
 - 2026-12-13 — User reported the landing could not scroll and looked cropped. Root cause: the desktop `body { height:100dvh; overflow:hidden }` rule in `styles.css` applied to the landing too. Scoped it to `body.app-page`; the app keeps its fixed desktop frame, the landing scrolls. E2E 135/135 (added vertical-scroll and scroll-to-footer checks).
 - 2026-12-13 — Pushed the frontend to `github.com/ahmed-hazem-1/NLU-BFCAI` on `main`, merging the existing notebook/README history; combined README keeps the team section and the frontend docs. GitHub Pages is not enabled yet.
+- 2026-12-13 — Restyle to match the Dribbble plagiarism-checker reference: Inter + IBM Plex Sans Arabic, mint gradient backdrop with the app as a white card on desktop (≥1024 px), breadcrumb top bar with the primary action at the end, centered score/legend bar, centered small pane labels, softer highlights. Landing hero rebuilt as a centered intro above a browser-style window on the mint backdrop. Mock/demo flow and all element IDs unchanged.

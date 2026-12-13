@@ -8,7 +8,7 @@
   <title>مِرصد — كاشف الذكاء الاصطناعي وإعادة الصياغة الانتقائية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M16 6l2.4 7.1L25 16l-6.6 2.9L16 26l-2.4-7.1L7 16l6.6-2.9L16 6z' fill='%23F6A654'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./landing.css">
@@ -32,6 +32,27 @@
       <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M1.5 12S5.5 4.8 12 4.8 22.5 12 22.5 12 18.5 19.2 12 19.2 1.5 12 1.5 12z"/>
         <circle cx="12" cy="12" r="3.2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="11" width="14" height="10" rx="2"/>
+        <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+      </g>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </g>
+    </symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/>
+      </g>
+    </symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/>
       </g>
     </symbol>
     <symbol id="icon-arrow" viewBox="0 0 24 24">
@@ -72,66 +93,92 @@
     </header>
 
     <main id="main">
-      <section class="landing-wrap hero" aria-labelledby="heroTitle">
-        <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> عربي أولاً · بدون تسجيل</p>
-          <h1 id="heroTitle">اعرف كم في نصك من الذكاء الاصطناعي، وأعد صياغة ما يلزم فقط.</h1>
-          <p class="hero__lead">
-            مِرصد يفحص النص العربي تلقائياً، يعلّم الأجزاء المرجّح أنها مولّدة، ثم يعيد صياغة تلك الأجزاء وحدها
-            ويعرض لك النتيجة قبل وبعد — دون أن يمسّ ما كتبته أنت.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="./app.html">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
-              جرّب مِرصد الآن
-            </a>
-            <a class="btn btn--secondary btn--lg" href="#how">شاهد كيف يعمل</a>
+      <section class="hero-band" aria-labelledby="heroTitle">
+        <div class="landing-wrap hero">
+          <div class="hero__copy">
+            <p class="eyebrow eyebrow--pill"><span class="eyebrow__dot" aria-hidden="true"></span> عربي أولاً · بدون تسجيل</p>
+            <h1 id="heroTitle">اعرف كم في نصك من الذكاء الاصطناعي، وأعد صياغة ما يلزم فقط.</h1>
+            <p class="hero__lead">
+              مِرصد يفحص النص العربي تلقائياً، يعلّم الأجزاء المرجّح أنها مولّدة، ثم يعيد صياغة تلك الأجزاء وحدها
+              ويعرض لك النتيجة قبل وبعد — دون أن يمسّ ما كتبته أنت.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" href="./app.html">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
+                جرّب مِرصد الآن
+              </a>
+              <a class="btn btn--secondary btn--lg" href="#how">شاهد كيف يعمل</a>
+            </div>
+            <ul class="hero__meta" aria-label="مميزات سريعة">
+              <li><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> لا نخزّن نصوصك</li>
+              <li><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> وضع تجريبي يعمل دون اتصال</li>
+              <li><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> واجهة RTL بالكامل</li>
+            </ul>
           </div>
-          <ul class="hero__meta" aria-label="مميزات سريعة">
-            <li><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> لا نخزّن نصوصك</li>
-            <li><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> وضع تجريبي يعمل دون اتصال</li>
-            <li><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg> واجهة RTL بالكامل</li>
-          </ul>
-        </div>
 
-        <figure class="preview" role="img" aria-label="لقطة توضيحية من مساحة العمل: نتيجة فحص 60.6% تنخفض إلى 19.5% بعد إعادة صياغة جزأين فقط">
-          <div class="preview__bar" aria-hidden="true">
-            <span class="preview__brand">
-              <span class="preview__mark"><svg class="icon" focusable="false"><use href="#icon-sparkle"></use></svg></span>
-              مِرصد
-            </span>
-            <span class="preview__mode"><span class="preview__dot"></span> وضع تجريبي</span>
-            <span class="preview__score"><span class="preview__ring"></span> <bdi dir="ltr">60.6%</bdi></span>
-          </div>
-          <div class="preview__body" aria-hidden="true">
-            <div class="preview__pane">
-              <span class="preview__label">النص المفحوص</span>
-              <p>
-                <mark class="mark-ai">تُعد تقنيات الذكاء الاصطناعي من أبرز الركائز التي تعتمد عليها المؤسسات الحديثة في تحسين كفاءة العمل.</mark>
-              </p>
-              <p>
-                وفي ظل التحول الرقمي المتسارع،
-                <mark class="mark-ai">أصبحت الحاجة إلى حلول ذكية أكثر إلحاحاً في القطاعات التي تعتمد على تحليل كميات كبيرة من البيانات.</mark>
-              </p>
-              <p>بس بصراحة، الموضوع لسّه محتاج تظبيط قبل ما نسلّمه للعميل.</p>
+          <figure class="preview" role="img" aria-label="لقطة توضيحية من مساحة العمل: نتيجة فحص 60.6% تنخفض إلى 19.5% بعد إعادة صياغة جزأين فقط">
+            <div class="preview__chrome" aria-hidden="true">
+              <span class="preview__lights"><i></i><i></i><i></i></span>
+              <span class="preview__url"><svg class="icon" focusable="false"><use href="#icon-lock"></use></svg><bdi dir="ltr">ahmed-hazem-1.github.io</bdi></span>
             </div>
-            <div class="preview__pane preview__pane--out">
-              <span class="preview__label">النص النهائي</span>
-              <p class="preview__delta">
-                <span class="preview__verified"><svg class="icon icon--check" focusable="false"><use href="#icon-check"></use></svg> تم التحقق</span>
-                <span class="preview__delta-nums">قبل <bdi dir="ltr">60.6%</bdi> · بعد <bdi dir="ltr">19.5%</bdi></span>
-              </p>
-              <p>
-                <mark class="mark-rewritten">الذكاء الاصطناعي صار اليوم ركيزة مهمة عند كثير من المؤسسات، لأنه يساعدها تشتغل بكفاءة أعلى وتنجز أسرع.</mark>
-              </p>
-              <p>
-                <mark class="mark-rewritten">مع التسارع الرقمي، بقيت الحاجة إلى حلول ذكية أوضح من أي وقت مضى، خاصة في القطاعات التي تعتمد على تحليل بيانات ضخمة.</mark>
-              </p>
-              <p>بس بصراحة، الموضوع لسّه محتاج تظبيط قبل ما نسلّمه للعميل.</p>
+            <div class="preview__bar" aria-hidden="true">
+              <span class="preview__brand">
+                <span class="preview__mark"><svg class="icon" focusable="false"><use href="#icon-sparkle"></use></svg></span>
+                <strong>مِرصد</strong>
+                <svg class="icon preview__crumb-sep" focusable="false"><use href="#icon-chevron-down"></use></svg>
+                <span class="preview__crumb">مساحة الفحص وإعادة الصياغة</span>
+              </span>
+              <span class="preview__actions">
+                <span class="preview__mode"><span class="preview__dot"></span> وضع تجريبي</span>
+                <span class="preview__btn preview__btn--ghost">نتائج التقييم</span>
+                <span class="preview__btn preview__btn--primary"><svg class="icon" focusable="false"><use href="#icon-sparkle"></use></svg> إعادة صياغة الأجزاء المحددة</span>
+              </span>
             </div>
-          </div>
-          <figcaption class="preview__caption">لقطة توضيحية من مساحة العمل — الأجزاء المعلّمة فقط هي التي تُعاد صياغتها.</figcaption>
-        </figure>
+            <div class="preview__telemetry" aria-hidden="true">
+              <span class="preview__score"><span class="preview__ring"></span> <bdi dir="ltr">60.6%</bdi> <span class="preview__score-word">نسبة AI</span></span>
+              <span class="preview__count"><b dir="ltr">2</b> أجزاء AI من أصل <b dir="ltr">4</b></span>
+              <span class="preview__legend"><span class="preview__legend-dot preview__legend-dot--ai"></span> ذكاء اصطناعي <em dir="ltr">2</em></span>
+              <span class="preview__legend"><span class="preview__legend-dot preview__legend-dot--human"></span> بشري <em dir="ltr">2</em></span>
+            </div>
+            <div class="preview__body" aria-hidden="true">
+              <div class="preview__pane">
+                <div class="preview__pane-head">
+                  <span class="preview__label">النص المفحوص</span>
+                  <span class="preview__stepper"><svg class="icon" focusable="false"><use href="#icon-arrow-up"></use></svg> <bdi dir="ltr">1 / 2</bdi> <svg class="icon" focusable="false"><use href="#icon-arrow-down"></use></svg></span>
+                </div>
+                <div class="preview__article">
+                  <p>
+                    <mark class="mark-ai">تُعد تقنيات الذكاء الاصطناعي من أبرز الركائز التي تعتمد عليها المؤسسات الحديثة في تحسين كفاءة العمل.</mark>
+                  </p>
+                  <p>
+                    وفي ظل التحول الرقمي المتسارع،
+                    <mark class="mark-ai">أصبحت الحاجة إلى حلول ذكية أكثر إلحاحاً في القطاعات التي تعتمد على تحليل كميات كبيرة من البيانات.</mark>
+                  </p>
+                  <p>بس بصراحة، الموضوع لسّه محتاج تظبيط قبل ما نسلّمه للعميل.</p>
+                </div>
+              </div>
+              <div class="preview__pane preview__pane--out">
+                <div class="preview__pane-head">
+                  <span class="preview__label">النص النهائي</span>
+                </div>
+                <div class="preview__article">
+                  <p class="preview__delta">
+                    <span class="preview__verified"><svg class="icon icon--check" focusable="false"><use href="#icon-check"></use></svg> تم التحقق</span>
+                    <span class="preview__delta-nums">قبل <bdi dir="ltr">60.6%</bdi> · بعد <bdi dir="ltr">19.5%</bdi></span>
+                  </p>
+                  <p>
+                    <mark class="mark-rewritten">الذكاء الاصطناعي صار اليوم ركيزة مهمة عند كثير من المؤسسات، لأنه يساعدها تشتغل بكفاءة أعلى وتنجز أسرع.</mark>
+                  </p>
+                  <p>
+                    <mark class="mark-rewritten">مع التسارع الرقمي، بقيت الحاجة إلى حلول ذكية أوضح من أي وقت مضى، خاصة في القطاعات التي تعتمد على تحليل بيانات ضخمة.</mark>
+                  </p>
+                  <p>بس بصراحة، الموضوع لسّه محتاج تظبيط قبل ما نسلّمه للعميل.</p>
+                </div>
+              </div>
+            </div>
+            <figcaption class="preview__caption">لقطة توضيحية من مساحة العمل — الأجزاء المعلّمة فقط هي التي تُعاد صياغتها.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="how" class="landing-section" aria-labelledby="howTitle">
@@ -171,7 +218,7 @@
             <article class="feature">
               <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-eye"></use></svg></span>
               <h3>كشف عربي RTL</h3>
-              <p>تخطيط من اليمين لليسار، خط Cairo، وأرقام معزولة باتجاه LTR حتى تبقى النسب واضحة.</p>
+              <p>تخطيط من اليمين لليسار، خط IBM Plex Sans Arabic، وأرقام معزولة باتجاه LTR حتى تبقى النسب واضحة.</p>
             </article>
             <article class="feature">
               <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-sparkle"></use></svg></span>
