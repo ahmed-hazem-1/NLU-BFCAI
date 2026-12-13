@@ -141,6 +141,20 @@ function clockTime() {
 }
 
 /** Wrap a Latin/number run in a bidi isolate so it stays LTR inside Arabic. */
+// Arabic number agreement for counted nouns: 1 → "جزء واحد", 2 → "جزءان",
+// 3–10 → "3 أجزاء", 11+ → "11 جزءاً".
+const CHUNK_FORMS = { one: 'جزء واحد', two: 'جزءان', few: 'أجزاء', many: 'جزءاً' };
+const WORD_FORMS = { one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمة' };
+
+function arCount(n, forms) {
+  const count = Number(n) || 0;
+  if (count === 1) return forms.one;
+  if (count === 2) return forms.two;
+  const mod = count % 100;
+  if (count === 0 || (mod >= 3 && mod <= 10)) return `${count} ${forms.few}`;
+  return `${count} ${forms.many}`;
+}
+
 function isolate(value) {
   return `\u2066${String(value)}\u2069`;
 }
@@ -657,7 +671,7 @@ function applyDetection(data) {
   setDetectionLoading(false);
   renderInputAnnotation();
   renderCounts(chunks);
-  setText(els.inputStatusLine, `اكتمل الفحص · ${chunks.length} أجزاء`);
+  setText(els.inputStatusLine, `اكتمل الفحص · ${arCount(chunks.length, CHUNK_FORMS)}`);
   setText(els.lastScanAt, `آخر فحص: ${isolate(clockTime())}`);
 
   if (!state.humanization.data) {
@@ -672,7 +686,7 @@ function applyDetection(data) {
   updateHumanizeAvailability(state.currentChunks, { remaining: Boolean(state.humanization.data) });
 
   const aiCount = chunks.filter((chunk) => chunk.is_ai).length;
-  announce(`اكتمل الفحص. ${aiCount} أجزاء ذكاء اصطناعي من أصل ${chunks.length}.`);
+  announce(`اكتمل الفحص. ${aiCount} من ${arCount(chunks.length, CHUNK_FORMS)} مصنّفة ذكاءً اصطناعياً.`);
 }
 
 function handleDetectionError(error) {
@@ -1293,7 +1307,7 @@ function applyHumanization(response) {
   updateHumanizeAvailability(merged, { remaining: true });
 
   const words = wordCountOf(state.outputText);
-  setText(els.outputStatusLine, `${words} كلمة · تمت إعادة الصياغة`);
+  setText(els.outputStatusLine, `${arCount(words, WORD_FORMS)} · تمت إعادة الصياغة`);
 
   const dropPhrase = drop >= 0
     ? `انخفضت النسبة ${drop.toFixed(1)} نقطة`
@@ -1428,7 +1442,7 @@ function handleApiUrlChange() {
   if (!normalized && els.mockToggle && !els.mockToggle.checked) {
     els.mockToggle.checked = true;
     setText(els.mockStateLabel, 'مفعّل');
-    showApiUrlError('بدون رابط خادم يعمل التطبيق في الوضع التجريبي تلقائياً.');
+    showApiUrlError('بدون رابط خادم، يعمل التطبيق في الوضع التجريبي تلقائياً.');
     persistConfig({ apiBaseUrl: '', mockMode: true });
   } else {
     persistConfig({ apiBaseUrl: normalized, mockMode: mockChecked });
