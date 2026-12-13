@@ -26,3 +26,5 @@ updated: 2026-12-11
 
 ## Log
 - 2026-12-11 — Delivered after user feedback.
+- 2026-12-13 — Follow-up: the landing inherited the app's desktop `overflow:hidden`/`height:100dvh` rule and could not scroll. Scoped that rule to `body.app-page`; added E2E checks for vertical scroll and reaching the footer. 135/135.
+- 2026-12-13 — Published to `github.com/ahmed-hazem-1/NLU-BFCAI` (`main`).
