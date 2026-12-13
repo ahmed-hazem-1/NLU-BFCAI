@@ -250,7 +250,6 @@ with gr.Blocks(title="Mirsad Arabic AI Detector") as gradio_demo:
         return result.model_dump()
     detect_button.click(_gradio_detect, inputs=sample_text, outputs=detect_output, api_name="detect_ui")
 
-app = gr.mount_gradio_app(app, gradio_demo, path="/", gradio_api_url="http://localhost:7860/")
-
+app = gr.mount_gradio_app(app, gradio_demo, path="/")
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=7860)
