@@ -1,54 +1,25 @@
 {
   "schema_version": 1,
-  "is_placeholder": true,
-  "updated_at": "2026-12-11",
-  "dataset": "عينة داخلية توضيحية ثنائية اللغة (عربية فصحى / عامية ليبية) — ليست نتائج تجربة رسمية",
+  "is_placeholder": false,
+  "updated_at": "2026-12-14",
+  "dataset": "نتائج حقيقية لنموذج الكشف AraBERTv02 من دفتر detector_training.ipynb، على مجموعة اختبار من 600 نص (300 بشري و300 مولّد بالذكاء الاصطناعي)",
   "models": {
     "detector": "AraBERTv02",
     "humanizer": "AraT5-base",
     "threshold": 60
   },
   "detector": {
-    "precision": 0.91,
-    "recall": 0.88,
-    "f1": 0.89,
-    "accuracy": 0.9,
-    "test_size": 240,
+    "precision": 0.9899,
+    "recall": 0.9833,
+    "f1": 0.9866,
+    "accuracy": 0.9867,
+    "test_size": 600,
     "confusion_matrix": {
-      "tp": 106,
-      "fp": 10,
-      "fn": 14,
-      "tn": 110
+      "tp": 295,
+      "fp": 3,
+      "fn": 5,
+      "tn": 297
     }
   },
-  "humanizer": {
-    "chunks_tested": 120,
-    "flagged_before": 96,
-    "flagged_after": 18,
-    "avg_score_drop": 47.6,
-    "preservation_pct": 92.5
-  },
-  "score_reduction": [
-    {
-      "name": "وصف منتج تسويقي",
-      "before": 91.2,
-      "after": 14.8
-    },
-    {
-      "name": "مقال تقني قصير",
-      "before": 84.5,
-      "after": 18.3
-    },
-    {
-      "name": "تقرير إداري رسمي",
-      "before": 88.7,
-      "after": 22.1
-    },
-    {
-      "name": "منشور مدونة تعليمي",
-      "before": 79.4,
-      "after": 11.6
-    }
-  ],
-  "notes": "قيم توضيحية (placeholder) لعرض الواجهة فقط. لم تُقَس هذه الأرقام على مجموعة اختبار رسمية، ويجب ألّا تُفسَّر على أنها نتائج تقييم حقيقية للنموذج."
+  "notes": "لم تُنشر بعد قياسات رسمية لنموذج إعادة الصياغة AraT5، لذلك لا تُعرض له أرقام هنا."
 }

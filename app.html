@@ -109,10 +109,10 @@
         </nav>
         </div>
         <div class="topbar-actions">
-          <button id="apiStatusBtn" class="api-status" type="button" data-state="demo" aria-haspopup="dialog" aria-controls="settingsDialog">
+          <button id="apiStatusBtn" class="api-status" type="button" data-state="idle" aria-haspopup="dialog" aria-controls="settingsDialog">
             <span class="sr-only">حالة الاتصال:</span>
             <span class="api-status-dot" aria-hidden="true"></span>
-            <span id="apiStatusText">وضع تجريبي</span>
+            <span id="apiStatusText">سيرفر النماذج</span>
           </button>
           <button id="settingsBtn" class="icon-btn" type="button" aria-label="إعدادات الاتصال" aria-haspopup="dialog" aria-controls="settingsDialog">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-settings"></use></svg>
@@ -226,20 +226,35 @@
                   <span><span id="charCount" class="tabular" dir="ltr">0</span> حرف</span>
                 </p>
                 <div class="editor-actions">
+                  <button id="clearBtn" class="btn btn--ghost btn--sm" type="button">مسح</button>
                   <button id="sampleBtn" class="btn btn--secondary btn--sm" type="button">
                     <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sparkle"></use></svg>
-                    لصق نص تجريبي
+                    لصق نص مثال
                   </button>
-                  <button id="clearBtn" class="btn btn--ghost btn--sm" type="button">مسح</button>
+                  <button id="detectBtn" class="btn btn--primary btn--sm" type="button" disabled>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-eye"></use></svg>
+                    افحص النص
+                  </button>
                 </div>
               </div>
             </div>
 
             <div id="annotatedView" class="annotated-view reading-prose" dir="rtl" lang="ar" hidden aria-label="النص المفحوص مع التظليل"></div>
 
-            <div id="detectLoading" class="pane-state pane-state--loading" role="status" hidden>
-              <span class="spinner" aria-hidden="true"></span>
-              <p>جارٍ فحص النص…</p>
+            <div id="detectLoading" class="detect-progress" role="status" aria-live="polite" hidden>
+              <div class="detect-progress__head">
+                <span class="spinner" aria-hidden="true"></span>
+                <div class="detect-progress__text">
+                  <p class="detect-progress__title">جارٍ فحص النص بنماذج مِرصد</p>
+                  <p id="detectStage" class="detect-progress__stage">إرسال النص إلى السيرفر…</p>
+                </div>
+                <span id="detectElapsed" class="detect-progress__time tabular" dir="ltr">0:00 / 1:00</span>
+              </div>
+              <div class="detect-progress__track" aria-hidden="true"><span id="detectProgressBar" class="detect-progress__bar"></span></div>
+              <div class="detect-progress__foot">
+                <p class="detect-progress__note">الفحص يتم على السيرفر الحقيقي ويستغرق عادةً نحو 30 ثانية، وقد يصل إلى دقيقة.</p>
+                <button id="detectCancelBtn" class="btn btn--ghost btn--sm" type="button">إلغاء</button>
+              </div>
             </div>
 
             <div id="inputEmptyState" class="pane-state pane-state--empty">
@@ -247,12 +262,12 @@
                 <svg class="icon" focusable="false"><use href="#icon-edit"></use></svg>
               </span>
               <h3>ابدأ بفحص نصك</h3>
-              <p>الصق نصاً عربياً في مساحة النص أعلاه، أو استخدم «لصق نص تجريبي»، ثم توقّف عن الكتابة — يبدأ الفحص تلقائياً بعد <span dir="ltr">0.6s</span> من آخر تعديل.</p>
+              <p>الصق نصاً عربياً في مساحة النص أعلاه أو استخدم «لصق نص مثال»، ثم اضغط «افحص النص». يستغرق الفحص عادةً نحو 30 ثانية لأنه يتم بالنماذج الحقيقية على السيرفر.</p>
             </div>
           </div>
 
           <footer class="pane-footer">
-            <p id="inputStatusLine">يبدأ الفحص تلقائياً بعد التوقف عن الكتابة</p>
+            <p id="inputStatusLine">اضغط «افحص النص» أو Ctrl+Enter لبدء الفحص</p>
             <p id="lastScanAt" class="pane-footer-meta">آخر فحص: —</p>
           </footer>
         </section>
@@ -301,7 +316,8 @@
               </ul>
             </div>
 
-            <div id="outputLoading" class="output-skeleton" aria-hidden="true" hidden>
+            <div id="outputLoading" class="output-skeleton" hidden>
+              <p id="outputLoadingText" class="output-loading-text" role="status" aria-live="polite">إرسال الأجزاء إلى السيرفر…</p>
               <span class="skeleton-line"></span>
               <span class="skeleton-line"></span>
               <span class="skeleton-line"></span>
@@ -339,7 +355,7 @@
           <span class="model-chip" dir="ltr">AraT5-base</span>
         </div>
         <span class="footer-threshold">عتبة التصنيف: <span class="tabular" dir="ltr">60%</span></span>
-        <p class="app-footer-note">واجهة تجريبية — النتائج تعتمد على الخادم</p>
+        <p class="app-footer-note">كل النتائج من النماذج الحقيقية على السيرفر</p>
       </footer>
 
       <!-- شريط الإجراء على الجوال -->
@@ -366,7 +382,7 @@
     <div class="dialog-head">
       <div>
         <h2 id="settingsTitle" class="dialog-title">إعدادات الاتصال</h2>
-        <p class="dialog-sub">خادم FastAPI والوضع التجريبي المحلي</p>
+        <p class="dialog-sub">سيرفر نماذج مِرصد على Hugging Face</p>
       </div>
       <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="إغلاق">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
@@ -375,21 +391,10 @@
 
     <div class="drawer-body">
       <div class="field">
-        <label for="apiUrlInput" class="field-label">رابط خادم FastAPI</label>
+        <label for="apiUrlInput" class="field-label">رابط السيرفر</label>
         <input id="apiUrlInput" class="text-input" type="url" dir="ltr" lang="en" placeholder="https://your-space.hf.space" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="apiUrlHint apiUrlError">
-        <p id="apiUrlHint" class="field-hint">اترك الحقل فارغاً لفرض الوضع التجريبي تلقائياً حتى مع إيقاف مفتاح التجربة.</p>
+        <p id="apiUrlHint" class="field-hint">اترك الحقل فارغاً لاستخدام السيرفر الافتراضي.</p>
         <p id="apiUrlError" class="field-error" hidden></p>
-      </div>
-
-      <div class="switch-row">
-        <div class="switch-text">
-          <label for="mockToggle" class="field-label">الوضع التجريبي</label>
-          <p class="field-hint">معالجة محلية واقعية للعرض دون إرسال النص إلى أي خادم.</p>
-        </div>
-        <span class="switch-control">
-          <input id="mockToggle" class="switch-input" type="checkbox">
-          <span id="mockStateLabel" class="switch-state">مفعّل</span>
-        </span>
       </div>
 
       <div class="field">
@@ -415,7 +420,7 @@
 
       <div class="mode-explainer">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
-        <p>يعمل <strong>الوضع التجريبي</strong> بالكامل دون اتصال بالخادم، وهو مناسب لتجربة الواجهة وعرض التظليل. ترك رابط الخادم فارغاً يفرض هذا الوضع تلقائياً، ولن تُحفظ أي قيمة غير صحيحة للرابط.</p>
+        <p>كل النتائج تأتي من نماذج <strong>AraBERT</strong> و<strong>AraT5</strong> على السيرفر مباشرة. قد يستغرق الطلب حتى دقيقة، وإذا لم يرد السيرفر تظهر رسالة خطأ ولا تُعرض أي نتائج غير حقيقية.</p>
       </div>
     </div>
 

@@ -274,8 +274,6 @@ body {
   background: var(--text-muted);
   flex: none;
 }
-.api-status[data-state="demo"] { background: var(--para-fill-solid); border-color: var(--para-selected-solid); color: #8A4B08; }
-.api-status[data-state="demo"] .api-status-dot { background: var(--para-dot); }
 .api-status[data-state="idle"] .api-status-dot { background: var(--text-muted); }
 .api-status[data-state="checking"] { background: var(--status-new-bg); border-color: var(--info-border); color: var(--status-new-text); }
 .api-status[data-state="checking"] .api-status-dot { background: var(--action-primary); animation: pulse-dot 1s ease-in-out infinite; }
@@ -737,6 +735,39 @@ body {
   flex: none;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* تقدم الفحص على السيرفر */
+.detect-progress {
+  max-width: var(--measure);
+  margin: var(--space-4) auto 0;
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-shell);
+  background: var(--bg-mint-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.detect-progress[hidden] { display: none; }
+.detect-progress__head { display: flex; align-items: center; gap: 12px; }
+.detect-progress__text { flex: 1; min-width: 0; }
+.detect-progress__title { margin: 0; font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.detect-progress__stage { margin: 2px 0 0; font-size: 13px; color: var(--text-secondary); }
+.detect-progress__time { font-size: 13px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+.detect-progress__track { height: 6px; border-radius: 999px; background: var(--bg-muted); overflow: hidden; }
+.detect-progress__bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--action-primary);
+  transition: width .25s linear;
+}
+.detect-progress__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.detect-progress__note { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+.output-loading-text { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--text-secondary); }
+@media (prefers-reduced-motion: reduce) { .detect-progress__bar { transition: none; } }
 
 /* هيكل التحميل */
 .output-skeleton {
