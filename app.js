@@ -7,24 +7,36 @@
  */
 
 import { loadConfig, saveConfig, clearConfig, normalizeApiBaseUrl } from './config.js';
-import { ApiError, isMockMode, detectText, humanizeChunks, testConnection } from './api.js';
+import { ApiError, detectText, humanizeChunks, testConnection, REQUEST_TIMEOUT_MS } from './api.js';
 
 /* ------------------------------------------------------------------ */
 /* Constants                                                          */
 /* ------------------------------------------------------------------ */
 
 const MAX_CHARS = 20000;
-const DEBOUNCE_MS = 600;
-// Each pause in typing triggers a server call in live mode, so wait longer there.
-const API_DEBOUNCE_MS = 1500;
-// After this long, tell users the server may be waking up.
-const SLOW_HINT_MS = 8000;
-const SLOW_HINT_TEXT = 'قد يكون الخادم في طور التشغيل… الفحص الأول قد يستغرق دقيقة أو أكثر.';
+// Each check runs the real models (around 30 seconds), so it starts on the
+// «افحص النص» button, Ctrl+Enter, a paste or the sample text, not on every keystroke.
+const AUTO_DETECT_DELAY_MS = 300;
+const EXPECTED_SECONDS = 30;
+const DETECT_STAGES = [
+  [0, 'إرسال النص إلى السيرفر…'],
+  [3, 'نموذج AraBERT يحلّل النص…'],
+  [12, 'تحليل الأجزاء جملةً جملة…'],
+  [30, 'السيرفر ما زال يعمل على طلبك، قد يستغرق حتى دقيقة…'],
+  [50, 'لحظات أخيرة… ينتهي الانتظار بعد دقيقة.'],
+];
+const HUMANIZE_STAGES = [
+  [0, 'إرسال الأجزاء إلى السيرفر…'],
+  [3, 'نموذج AraT5 يعيد صياغة الأجزاء…'],
+  [15, 'إعادة فحص النص الجديد…'],
+  [30, 'السيرفر ما زال يعمل على طلبك، قد يستغرق حتى دقيقة…'],
+  [50, 'لحظات أخيرة… ينتهي الانتظار بعد دقيقة.'],
+];
 const TOAST_MS = 3500;
 const DEFAULT_CTA = 'إعادة صياغة الأجزاء المحددة';
 const REMAINING_CTA = 'إعادة صياغة المتبقي';
 const LOADING_CTA = 'جارٍ إعادة الصياغة…';
-const INPUT_STATUS_IDLE = 'يبدأ الفحص تلقائياً بعد التوقف عن الكتابة';
+const INPUT_STATUS_IDLE = 'اضغط «افحص النص» أو Ctrl+Enter لبدء الفحص';
 
 const SAMPLE_TEXT = `تُعد تقنيات الذكاء الاصطناعي من أبرز الركائز التي تعتمد عليها المؤسسات الحديثة في تحسين كفاءة العمل وتسريع وتيرة الإنجاز.
 
@@ -49,12 +61,13 @@ const BOUND_IDS = [
   'editToggleBtn', 'showAnnotatedBtn', 'matchStepper',
   'prevChunkBtn', 'nextChunkBtn', 'matchPosition',
   'inputPaneBody', 'editView', 'textInput', 'wordCount', 'charCount',
-  'sampleBtn', 'clearBtn', 'annotatedView', 'detectLoading', 'inputEmptyState',
+  'sampleBtn', 'clearBtn', 'detectBtn', 'annotatedView', 'detectLoading', 'inputEmptyState',
+  'detectStage', 'detectElapsed', 'detectProgressBar', 'detectCancelBtn', 'outputLoadingText',
   'inputStatusLine', 'lastScanAt',
   'verifiedBadge', 'deltaHeader', 'deltaBefore', 'deltaAfter', 'deltaDrop',
   'outputPaneBody', 'outputEmpty', 'outputLoading', 'outputError', 'outputErrorText',
   'outputRetryBtn', 'outputView', 'outputStatusLine', 'copyBtn',
-  'closeSettingsBtn', 'apiUrlInput', 'apiUrlError', 'mockToggle', 'mockStateLabel',
+  'closeSettingsBtn', 'apiUrlInput', 'apiUrlError',
   'thresholdInput', 'thresholdValue', 'testConnectionBtn', 'connectionResult',
   'resetSettingsBtn', 'settingsDoneBtn',
   'closeBenchmarksBtn', 'benchmarksBody',
@@ -302,22 +315,18 @@ function setApiStatus(stateName, text) {
 
 function refreshApiStatus() {
   if (!state.config) return;
-  if (isMockMode(state.config)) {
-    setApiStatus('demo', 'وضع تجريبي');
-    return;
-  }
   switch (state.connectionState) {
     case 'checking':
       setApiStatus('checking', 'جارٍ التحقق…');
       break;
     case 'connected':
-      setApiStatus('connected', 'متصل');
+      setApiStatus('connected', 'السيرفر يعمل');
       break;
     case 'error':
-      setApiStatus('error', 'تعذر الاتصال');
+      setApiStatus('error', 'السيرفر غير متاح');
       break;
     default:
-      setApiStatus('idle', 'لم يُختبر');
+      setApiStatus('idle', 'سيرفر النماذج');
   }
 }
 
@@ -441,8 +450,42 @@ function updateCounters() {
 /* Detection loading / error banner                                   */
 /* ------------------------------------------------------------------ */
 
+function formatClock(totalSeconds) {
+  const sec = Math.max(0, Math.floor(totalSeconds));
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+}
+
+// Live progress for a request: elapsed time, a stage line and an estimated bar.
+// The bar is an estimate (the server sends no progress), so it never reaches 100%
+// before the answer arrives.
+function startProgress(stages, { onStage, onTick } = {}) {
+  const started = Date.now();
+  const limitSec = Math.round(REQUEST_TIMEOUT_MS / 1000);
+  let lastStage = '';
+  const tick = () => {
+    const elapsed = (Date.now() - started) / 1000;
+    let stage = stages[0][1];
+    for (const [at, text] of stages) if (elapsed >= at) stage = text;
+    if (stage !== lastStage) {
+      lastStage = stage;
+      if (onStage) onStage(stage);
+    }
+    const pct = Math.min(95, Math.round(100 * (1 - Math.exp(-elapsed / (EXPECTED_SECONDS * 0.75)))));
+    if (onTick) onTick({ elapsed, pct, label: `${formatClock(elapsed)} / ${formatClock(limitSec)}` });
+  };
+  tick();
+  const timer = setInterval(tick, 250);
+  return () => clearInterval(timer);
+}
+
 function setDetectionLoading(loading) {
   setHidden(els.detectLoading, !loading);
+  if (!loading && state.detection.stopProgress) {
+    state.detection.stopProgress();
+    state.detection.stopProgress = null;
+  }
+  setDisabled(els.detectBtn, loading || !state.text.trim());
+  if (els.textInput) els.textInput.readOnly = Boolean(loading);
   if (els.inputPaneBody) {
     if (loading) els.inputPaneBody.setAttribute('aria-busy', 'true');
     else els.inputPaneBody.removeAttribute('aria-busy');
@@ -461,10 +504,7 @@ function hideErrorBanner() {
 
 function userMessageFor(error) {
   if (error instanceof ApiError && error.userMessage) return error.userMessage;
-  if (error && typeof error.message === 'string' && /[\u0600-\u06FF]/.test(error.message)) {
-    return error.message;
-  }
-  return 'حدث خطأ غير متوقع. تحقق من الاتصال وحاول مرة أخرى.';
+  return 'للأسف السيرفر غير متاح حالياً، حاول لاحقاً.';
 }
 
 function isAbortError(error) {
@@ -569,10 +609,12 @@ function handleTextInput(event) {
   invalidateHumanization();
   invalidateDetection();
   setView('edit');
-  scheduleDetection();
+  setDisabled(els.detectBtn, !state.text.trim());
+  // A paste or the sample text starts a check; typing waits for the button.
+  if (state.pendingAutoAnnotate && state.text.trim()) scheduleDetection();
 }
 
-function scheduleDetection(delay = (state.config && !isMockMode(state.config) ? API_DEBOUNCE_MS : DEBOUNCE_MS)) {
+function scheduleDetection(delay = AUTO_DETECT_DELAY_MS) {
   if (state.debounceTimer) {
     clearTimeout(state.debounceTimer);
     state.debounceTimer = null;
@@ -643,11 +685,15 @@ async function runDetection() {
     setText(els.mobileScorePhase, 'جارٍ الفحص…');
   }
 
-  const slowHint = isMockMode(state.config) ? null : setTimeout(() => {
-    if (seq === state.detection.seq && state.detection.status === 'loading') {
-      setText(els.inputStatusLine, SLOW_HINT_TEXT);
-    }
-  }, SLOW_HINT_MS);
+  if (state.detection.stopProgress) state.detection.stopProgress();
+  state.detection.stopProgress = startProgress(DETECT_STAGES, {
+    onStage: (text) => setText(els.detectStage, text),
+    onTick: ({ pct, label }) => {
+      setText(els.detectElapsed, label);
+      if (els.detectProgressBar) els.detectProgressBar.style.width = `${pct}%`;
+      setText(els.inputStatusLine, `جارٍ الفحص… ${label}`);
+    },
+  });
 
   try {
     const data = await detectText(text, state.config, { signal: controller.signal });
@@ -657,7 +703,6 @@ async function runDetection() {
     if (seq !== state.detection.seq || controller.signal.aborted || isAbortError(error)) return;
     handleDetectionError(error);
   } finally {
-    if (slowHint) clearTimeout(slowHint);
     if (seq === state.detection.seq) {
       state.detection.controller = null;
       setDetectionLoading(false);
@@ -675,6 +720,8 @@ function applyDetection(data) {
     : weightedScore(chunks);
 
   state.detection.status = 'success';
+  state.connectionState = 'connected';
+  refreshApiStatus();
   state.detection.data = { overall_ai_score: overall, chunks };
   state.detection.error = null;
   if (!state.humanization.data) state.currentChunks = chunks;
@@ -704,7 +751,7 @@ function applyDetection(data) {
 function handleDetectionError(error) {
   state.detection.status = 'error';
   state.detection.error = error;
-  if (state.config && !isMockMode(state.config) && error && (error.code === 'network' || error.code === 'timeout')) {
+  if (error && error.code !== 'malformed') {
     state.connectionState = 'error';
     refreshApiStatus();
   }
@@ -1249,6 +1296,10 @@ async function runHumanize() {
   }
   setOutputBusy(true);
   setHumanizeLoadingUI();
+  const stopProgress = startProgress(HUMANIZE_STAGES, {
+    onStage: (text) => setText(els.outputLoadingText, text),
+    onTick: ({ label }) => setText(els.outputStatusLine, `جارٍ إعادة الصياغة… ${label}`),
+  });
 
   try {
     const response = await humanizeChunks(state.currentChunks, state.config, { signal: controller.signal });
@@ -1258,6 +1309,7 @@ async function runHumanize() {
     if (state.humanization.controller !== controller || controller.signal.aborted || isAbortError(error)) return;
     handleHumanizationError(error);
   } finally {
+    stopProgress();
     if (state.humanization.controller === controller) {
       state.humanization.controller = null;
       setOutputBusy(false);
@@ -1335,7 +1387,7 @@ function restoreHumanizeCta() {
 function handleHumanizationError(error) {
   state.humanization.status = 'error';
   state.humanization.error = error;
-  if (state.config && !isMockMode(state.config) && error && (error.code === 'network' || error.code === 'timeout')) {
+  if (error && error.code !== 'malformed') {
     state.connectionState = 'error';
     refreshApiStatus();
   }
@@ -1404,17 +1456,9 @@ function updateFooterThreshold() {
   if (node) node.textContent = `${state.config.threshold}%`;
 }
 
-function syncMockControl() {
-  if (!state.config) return;
-  const effectiveMock = isMockMode(state.config);
-  setChecked(els.mockToggle, effectiveMock);
-  setText(els.mockStateLabel, effectiveMock ? 'مفعّل' : 'متوقف');
-}
-
 function populateSettings() {
   if (!state.config) return;
   setValue(els.apiUrlInput, state.config.apiBaseUrl || '');
-  syncMockControl();
   setValue(els.thresholdInput, String(state.config.threshold));
   setText(els.thresholdValue, `${state.config.threshold}%`);
   setHidden(els.apiUrlError, true);
@@ -1433,7 +1477,6 @@ function persistConfig(patch) {
     state.config = { ...state.config, ...patch };
     if (error && error.message) showApiUrlError(error.message);
   }
-  syncMockControl();
   refreshApiStatus();
   return state.config;
 }
@@ -1448,18 +1491,10 @@ function handleApiUrlChange() {
     return;
   }
   setHidden(els.apiUrlError, true);
-  els.apiUrlInput.value = normalized;
-  const mockChecked = els.mockToggle ? els.mockToggle.checked : isMockMode(state.config);
-
-  if (!normalized && els.mockToggle && !els.mockToggle.checked) {
-    els.mockToggle.checked = true;
-    setText(els.mockStateLabel, 'مفعّل');
-    showApiUrlError('بدون رابط خادم، يعمل التطبيق في الوضع التجريبي تلقائياً.');
-    persistConfig({ apiBaseUrl: '', mockMode: true });
-  } else {
-    persistConfig({ apiBaseUrl: normalized, mockMode: mockChecked });
-  }
-  rerunDetectionAfterConfigChange();
+  const previous = state.config.apiBaseUrl;
+  persistConfig({ apiBaseUrl: normalized });
+  els.apiUrlInput.value = state.config.apiBaseUrl;
+  if (state.config.apiBaseUrl !== previous) rerunDetectionAfterConfigChange();
 }
 
 function handleSettingsDone() {
@@ -1475,21 +1510,6 @@ function handleSettingsDone() {
     handleApiUrlChange();
   }
   closeDialog(els.settingsDialog);
-}
-
-function handleMockToggle() {
-  if (!els.mockToggle || !state.config) return;
-  const wantMock = els.mockToggle.checked;
-  if (!wantMock && !state.config.apiBaseUrl.trim()) {
-    els.mockToggle.checked = true;
-    setText(els.mockStateLabel, 'مفعّل');
-    showApiUrlError('أدخل رابط الخادم أولاً أو أبقِ الوضع التجريبي مفعّلاً.');
-    return;
-  }
-  setHidden(els.apiUrlError, true);
-  setText(els.mockStateLabel, wantMock ? 'مفعّل' : 'متوقف');
-  persistConfig({ mockMode: wantMock });
-  rerunDetectionAfterConfigChange();
 }
 
 function handleThresholdInput() {
@@ -1539,7 +1559,8 @@ function rerunDetectionAfterConfigChange() {
   state.connectionState = 'idle';
   refreshApiStatus();
   hideErrorBanner();
-  if (state.text.trim()) scheduleDetection(0);
+  // No automatic re-run: each check takes real server time.
+  if (state.detection.status !== 'loading') setText(els.inputStatusLine, INPUT_STATUS_IDLE);
 }
 
 function abortConnectionTest() {
@@ -1568,17 +1589,13 @@ async function handleTestConnection() {
     const result = await testConnection(state.config, { signal: controller.signal });
     if (state.connectionController !== controller) return;
     const latency = Number(result && result.latencyMs);
-    if (result && result.mode === 'mock') {
-      setText(els.connectionResult, 'الوضع التجريبي يعمل دون اتصال.');
-      setApiStatus('demo', 'وضع تجريبي');
-      state.connectionState = 'idle';
-    } else {
+    {
       state.connectionState = 'connected';
       refreshApiStatus();
       const latencyText = Number.isFinite(latency)
         ? ` خلال ${isolate(`${Math.round(latency)}`)} م.ث`
         : '';
-      setText(els.connectionResult, `تم الاتصال بنجاح${latencyText}.`);
+      setText(els.connectionResult, `السيرفر يعمل، ورد${latencyText}.`);
     }
     showToast('تم اختبار الاتصال بنجاح.', 'success');
   } catch (error) {
@@ -1986,6 +2003,13 @@ function abortAllRequests() {
     });
 }
 
+function cancelDetection() {
+  if (state.detection.status !== 'loading') return;
+  invalidateDetection();
+  setText(els.inputStatusLine, 'أُلغي الفحص. اضغط «افحص النص» للمحاولة من جديد.');
+  setDisabled(els.detectBtn, !state.text.trim());
+}
+
 function handlePageShow(event) {
   if (!event.persisted) return;
   if (state.detection.status === 'loading') {
@@ -2055,6 +2079,20 @@ function wireEvents() {
   });
 
   on(els.sampleBtn, 'click', () => setTextValue(SAMPLE_TEXT, { autoAnnotate: true }));
+  on(els.detectBtn, 'click', () => {
+    state.pendingAutoAnnotate = true;
+    runDetection();
+  });
+  on(els.detectCancelBtn, 'click', cancelDetection);
+  on(els.textInput, 'keydown', (event) => {
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      event.stopPropagation(); // Ctrl+Enter in the text box checks; elsewhere it rewrites.
+      if (state.detection.status === 'loading' || !state.text.trim()) return;
+      state.pendingAutoAnnotate = true;
+      runDetection();
+    }
+  });
   on(els.clearBtn, 'click', () => setTextValue('', { focus: true }));
 
   on(els.editToggleBtn, 'click', () => setView('edit', { focusText: true }));
@@ -2079,7 +2117,6 @@ function wireEvents() {
 
   on(els.apiUrlInput, 'change', handleApiUrlChange);
   on(els.apiUrlInput, 'input', () => setHidden(els.apiUrlError, true));
-  on(els.mockToggle, 'change', handleMockToggle);
   on(els.thresholdInput, 'input', handleThresholdInput);
   on(els.testConnectionBtn, 'click', handleTestConnection);
   on(els.resetSettingsBtn, 'click', handleResetSettings);
@@ -2136,6 +2173,7 @@ function resetInitialUI() {
   setDisabled(els.prevChunkBtn, true);
   setDisabled(els.nextChunkBtn, true);
   setText(els.inputStatusLine, INPUT_STATUS_IDLE);
+  setDisabled(els.detectBtn, !state.text.trim());
   setText(els.lastScanAt, 'آخر فحص: —');
   hideChunkTooltip();
   hideActiveBadge();
