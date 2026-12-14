@@ -1,8 +1,11 @@
-export const STORAGE_KEY = 'nlu-ai.config.v1';
+// v2: the live backend became the default, so settings saved under v1 (demo mode) are not reused.
+export const STORAGE_KEY = 'nlu-ai.config.v2';
+
+export const DEFAULT_API_BASE_URL = 'https://omnia-n-mirsad-backend-rest.hf.space';
 
 export const DEFAULT_CONFIG = Object.freeze({
-  apiBaseUrl: '',
-  mockMode: true,
+  apiBaseUrl: DEFAULT_API_BASE_URL,
+  mockMode: false,
   threshold: 60,
 });
 

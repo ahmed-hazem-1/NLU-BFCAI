@@ -8,8 +8,10 @@ export class ApiError extends Error {
   }
 }
 
-const DEFAULT_TIMEOUT_MS = 45000;
-const TEST_TIMEOUT_MS = 15000;
+// The backend runs on a Hugging Face ZeroGPU Space: the first call after it sleeps
+// can take a minute or more while it wakes up and loads the models.
+const DEFAULT_TIMEOUT_MS = 120000;
+const TEST_TIMEOUT_MS = 90000;
 const MOCK_DETECT_DELAY_MS = 400;
 const MOCK_HUMANIZE_MIN_DELAY_MS = 500;
 const MOCK_HUMANIZE_MAX_DELAY_MS = 800;
@@ -60,7 +62,7 @@ export async function detectText(text, config, { signal } = {}) {
     {
       method: 'POST',
       headers: jsonHeaders(),
-      body: JSON.stringify({ text: sourceText }),
+      body: JSON.stringify({ text: sourceText, threshold: clampThreshold(config?.threshold) }),
     },
     signal,
     DEFAULT_TIMEOUT_MS,
@@ -116,7 +118,7 @@ export async function testConnection(config, { signal } = {}) {
     {
       method: 'POST',
       headers: jsonHeaders(),
-      body: JSON.stringify({ text: 'اختبار اتصال.' }),
+      body: JSON.stringify({ text: 'اختبار اتصال.', threshold: clampThreshold(config?.threshold) }),
     },
     signal,
     TEST_TIMEOUT_MS,
@@ -661,6 +663,8 @@ async function requestJson(url, options, externalSignal, timeoutMs) {
 
   if (!response.ok) {
     const detail = extractErrorDetail(data);
+    const known = translateServerError(detail, response.status);
+    if (known) throw new ApiError(known.code, known.message, response.status);
     const message = detail || 'حدث خطأ أثناء التواصل مع الخادم. جرّب مرة أخرى.';
     throw new ApiError('http', message, response.status);
   }
@@ -674,6 +678,39 @@ async function requestJson(url, options, externalSignal, timeoutMs) {
   }
 
   return data;
+}
+
+// Known backend / Hugging Face messages, shown to users in Arabic.
+function translateServerError(detail, status) {
+  const text = String(detail || '');
+  if (/zerogpu|gpu quota|quota exceeded|runs limit/i.test(text)) {
+    return {
+      code: 'quota',
+      message: 'استنفد الخادم حصته المجانية من وحدة المعالجة الرسومية على Hugging Face (ZeroGPU). أعد المحاولة بعد قليل.',
+    };
+  }
+  if (/humanizer is not configured/i.test(text)) {
+    return {
+      code: 'unavailable',
+      message: 'خدمة إعادة الصياغة غير مفعّلة على الخادم بعد. الفحص يعمل، لكن إعادة الصياغة تحتاج إلى نموذج AraT5 على الخادم.',
+    };
+  }
+  if (/detector model is not configured|could not download the model/i.test(text)) {
+    return {
+      code: 'unavailable',
+      message: 'نموذج الكشف غير جاهز على الخادم حالياً. أعد المحاولة لاحقاً.',
+    };
+  }
+  if (/text cannot be empty/i.test(text)) {
+    return { code: 'http', message: 'لا يمكن فحص نص فارغ.' };
+  }
+  if (status === 502 || status === 503 || status === 504) {
+    return {
+      code: 'unavailable',
+      message: 'الخادم غير متاح حالياً، وقد يكون في طور التشغيل. أعد المحاولة بعد دقيقة.',
+    };
+  }
+  return null;
 }
 
 function extractErrorDetail(data) {

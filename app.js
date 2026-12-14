@@ -15,6 +15,11 @@ import { ApiError, isMockMode, detectText, humanizeChunks, testConnection } from
 
 const MAX_CHARS = 20000;
 const DEBOUNCE_MS = 600;
+// Each pause in typing triggers a server call in live mode, so wait longer there.
+const API_DEBOUNCE_MS = 1500;
+// After this long, tell users the server may be waking up.
+const SLOW_HINT_MS = 8000;
+const SLOW_HINT_TEXT = 'قد يكون الخادم في طور التشغيل… الفحص الأول قد يستغرق دقيقة أو أكثر.';
 const TOAST_MS = 3500;
 const DEFAULT_CTA = 'إعادة صياغة الأجزاء المحددة';
 const REMAINING_CTA = 'إعادة صياغة المتبقي';
@@ -567,7 +572,7 @@ function handleTextInput(event) {
   scheduleDetection();
 }
 
-function scheduleDetection(delay = DEBOUNCE_MS) {
+function scheduleDetection(delay = (state.config && !isMockMode(state.config) ? API_DEBOUNCE_MS : DEBOUNCE_MS)) {
   if (state.debounceTimer) {
     clearTimeout(state.debounceTimer);
     state.debounceTimer = null;
@@ -638,6 +643,12 @@ async function runDetection() {
     setText(els.mobileScorePhase, 'جارٍ الفحص…');
   }
 
+  const slowHint = isMockMode(state.config) ? null : setTimeout(() => {
+    if (seq === state.detection.seq && state.detection.status === 'loading') {
+      setText(els.inputStatusLine, SLOW_HINT_TEXT);
+    }
+  }, SLOW_HINT_MS);
+
   try {
     const data = await detectText(text, state.config, { signal: controller.signal });
     if (seq !== state.detection.seq || controller.signal.aborted) return;
@@ -646,6 +657,7 @@ async function runDetection() {
     if (seq !== state.detection.seq || controller.signal.aborted || isAbortError(error)) return;
     handleDetectionError(error);
   } finally {
+    if (slowHint) clearTimeout(slowHint);
     if (seq === state.detection.seq) {
       state.detection.controller = null;
       setDetectionLoading(false);
